@@ -1,0 +1,155 @@
+{
+  "id": "com.rohitchouhan.sap.StarRating",
+  "version": "1.0.0",
+  "name": "Star Rating",
+  "description": "A custom widget for SAP Analytics Cloud that allows users to rate items using a star rating system.",
+  "newInstancePrefix": "StarRating",
+  "vendor": "rohitchouhan.com",
+  "eula": "rohitchouhan.com",
+  "license": "MIT",
+  "icon": "https://cdn.jsdelivr.net/gh/SAP-Custom-Widget/StarRating@1.0.0/icon.png",
+  "webcomponents": [
+    {
+      "kind": "main",
+      "tag": "com-rohitchouhan-sap-starrating",
+      "url": "https://cdn.jsdelivr.net/gh/SAP-Custom-Widget/StarRating@1.0.0/dist/StarRating.bundle.js",
+      "integrity": "sha384-yi90KQcY9O13yS2bLAQzpbtJlJWQdpWkPmqzk5gdkVAi8X5cOsWaTtdRbk7QiLLi",
+      "ignoreIntegrity": false
+    },
+    {
+      "kind": "builder",
+      "tag": "com-rohitchouhan-sap-starrating-builder",
+      "url": "https://cdn.jsdelivr.net/gh/SAP-Custom-Widget/StarRating@1.0.0/dist/StarRating.bundle.js",
+      "integrity": "sha384-yi90KQcY9O13yS2bLAQzpbtJlJWQdpWkPmqzk5gdkVAi8X5cOsWaTtdRbk7QiLLi",
+      "ignoreIntegrity": false
+    }
+  ],
+  "properties": {
+    "notificationToggle": {
+      "description": "Enable or disable notifications for new messages",
+      "type": "boolean",
+      "default": true
+    },
+    "maxRating": {
+      "description": "Maximum rating value",
+      "type": "number",
+      "default": 5
+    },
+    "colorFill": {
+      "description": "Color for filled stars",
+      "type": "string",
+      "default": "#f39c12"
+    },
+    "colorEmpty": {
+      "description": "Color for empty stars",
+      "type": "string",
+      "default": "#bdc3c7"
+    },
+    "readOnly": {
+      "description": "Make the star rating read-only",
+      "type": "boolean",
+      "default": false
+    },
+    "starSize": {
+      "description": "Size of the stars in pixels",
+      "type": "number",
+      "default": 24
+    }
+  },
+  "methods": {
+    "setRating": {
+      "description": "Set the current rating value",
+      "parameters": [
+        {
+          "name": "rating",
+          "type": "number",
+          "description": "Current rating value"
+        }
+      ]
+    },
+    "getRating": {
+      "description": "Get the current rating value",
+      "returnType": "number"
+    },
+    "enableUpdateNotification": {
+      "description": "Enable or disable update notifications",
+      "parameters": [
+        {
+          "name": "notificationToggle",
+          "type": "boolean",
+          "description": "Enable or disable update notifications"
+        }
+      ],
+      "body": "this.notificationToggle = notificationToggle;"
+    },
+    "isUpdateNotificationEnable": {
+      "description": "Check if update notifications are enabled",
+      "returnType": "boolean",
+      "body": "return this.notificationToggle;"
+    },
+    "setMaxRating": {
+      "description": "Set the maximum rating value",
+      "parameters": [
+        {
+          "name": "maxRating",
+          "type": "number",
+          "description": "Maximum rating value"
+        }
+      ],
+      "body": "this.maxRating = maxRating;"
+    },
+    "setColorFill": {
+      "description": "Set the color for filled stars in hex code. (ex. #f39c12)",
+      "parameters": [
+        {
+          "name": "colorFill",
+          "type": "string",
+          "description": "Color for filled stars"
+        }
+      ],
+      "body": "this.colorFill = colorFill;"
+    },
+    "setColorEmpty": {
+      "description": "Set the color for empty stars in hex code. (ex. #bdc3c7)",
+      "parameters": [
+        {
+          "name": "colorEmpty",
+          "type": "string",
+          "description": "Color for empty stars"
+        }
+      ],
+      "body": "this.colorEmpty = colorEmpty;"
+    },
+    "setReadOnly": {
+      "description": "Set the star rating to read-only mode",
+      "parameters": [
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "description": "Make the star rating read-only"
+        }
+      ],
+      "body": "this.readOnly = readOnly;"
+    },
+    "setStarSize": {
+      "description": "Set the size of the stars in pixels",
+      "parameters": [
+        {
+          "name": "starSize",
+          "type": "number",
+          "description": "Size of the stars in pixels"
+        }
+      ],
+      "body": "this.starSize = starSize;"
+    },
+    "resetRating": {
+      "description": "Reset the star rating to zero",
+      "returnType": "boolean"
+    }
+  },
+  "events": {
+    "onChange": {
+      "description": "Event triggered when the rating changes."
+    }
+  }
+}
